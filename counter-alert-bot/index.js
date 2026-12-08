@@ -1,0 +1,44 @@
+import { Bot, InlineKeyboard } from 'grammy'
+
+const bot = new Bot(process.env.BOT_TOKEN)
+
+let count = 0
+
+const keyboard = new InlineKeyboard()
+  .text('➕ הוסף 1', 'plus')
+  .text('➖ הפחת 1', 'minus')
+
+bot.command('start', (ctx) => {
+  ctx.reply('המונה: ' + count, { reply_markup: keyboard })
+})
+
+bot.callbackQuery('plus', (ctx) => {
+  count = count + 1
+  ctx.editMessageText('המונה: ' + count, { reply_markup: keyboard })
+
+  if (count === 10) {
+    ctx.answerCallbackQuery({
+      text: 'הגעת ל-10! 🎉',
+      show_alert: true
+    })
+  } else {
+    ctx.answerCallbackQuery()
+  }
+})
+
+bot.callbackQuery('minus', (ctx) => {
+  count = count - 1
+  ctx.editMessageText('המונה: ' + count, { reply_markup: keyboard })
+
+  if (count === -10) {
+    ctx.answerCallbackQuery({
+      text: 'הגעת למינוס 10! ❄️',
+      show_alert: true
+    })
+  } else {
+    ctx.answerCallbackQuery()
+  }
+})
+
+bot.start()
+console.log('הבוט רץ...')
